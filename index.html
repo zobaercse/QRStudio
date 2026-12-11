@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Studio – Free QR Design Studio</title>
+<meta name="description" content="Design beautiful, scannable QR codes with custom shapes, gradients, logos and frames. Export PNG, SVG, JPEG or print-ready PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i></div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="QR Studio home"><img class="logo-img" src="assets/logo-nav.png" width="1624" height="383" alt="QR Studio"><span class="pill">Free QR Generator</span></a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="https://zobaer-cse-ju.webflow.io/" target="_blank" rel="noopener noreferrer">Developer<span data-icon="arrow-up-right"></span></a></nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Design beautiful <span class="grad">QR Codes</span> in seconds.</h1>
+    <p class="sub">Customize shapes, colors, logos and frames. Free, private, no sign-up.</p>
+    <ul class="facts"><li><span data-icon="grid"></span>9 QR types</li><li><span data-icon="palette"></span>Fully customizable</li><li><span data-icon="download"></span>PNG · SVG · JPEG · PDF</li><li><span data-icon="check"></span>Runs in your browser</li></ul>
+  </section>
+
+  <div class="work">
+    <div class="col" id="builder">
+      <section class="card reveal">
+        <h2>QR type</h2>
+        <div class="types" id="typeGrid" role="tablist" aria-label="QR type"></div>
+        <div class="form" id="form" role="tabpanel" aria-live="polite"></div>
+      </section>
+
+      <section class="card reveal">
+        <div class="sec-h"><h2><span data-icon="palette"></span>Design templates</h2><button class="link" id="tplAll" aria-expanded="false">View all <span data-icon="arrow-up-right"></span></button></div>
+        <div class="tpl-row" id="tplRow"></div>
+      </section>
+
+      <section class="card acc reveal" id="accDesign">
+        <button class="acc-btn" aria-expanded="false"><span class="ai" data-icon="grid"></span><span class="at"><h2>QR Design Options</h2><small>Body shape, eyes, margin, size and error correction</small></span><span class="chev" data-icon="chevron-down"></span></button>
+        <div class="acc-body"><div class="acc-in"><div class="custom">
+          <div><p class="sh">Body shape</p><div class="opts" data-cards="dot" role="radiogroup" aria-label="Body shape"></div></div>
+          <div><p class="sh">Eye frame</p><div class="opts" data-cards="ef" role="radiogroup" aria-label="Eye frame shape"></div></div>
+          <div><p class="sh">Eye ball</p><div class="opts" data-cards="eb" role="radiogroup" aria-label="Eye ball shape"></div></div>
+          <div class="fld"><div class="lbl"><span id="mgL" data-tip="Blank border that helps scanners find the code" tabindex="0">Quiet zone (margin)</span><output data-o="margin" data-u="%"></output></div><input type="range" min="2" max="20" step="1" data-d="margin" aria-labelledby="mgL"><p class="hint">The blank border around the code. 8–12% is safest for scanning.</p></div>
+          <div class="fld"><div class="lbl"><span id="sizeL">Size</span><output id="sizeOut">320 px</output></div><input type="range" id="size" min="128" max="2000" step="8" value="320" aria-labelledby="sizeL"></div>
+          <div class="fld"><div class="lbl"><span id="ecL" data-tip="Higher levels let a damaged or logo-covered code still scan" tabindex="0">Error correction</span></div><div class="seg" id="ecSeg" role="radiogroup" aria-labelledby="ecL"></div><p class="hint">Higher levels survive more damage (and logos) but make the code denser.</p></div>
+        </div></div></div>
+      </section>
+
+      <section class="card acc reveal" id="accColors">
+        <button class="acc-btn" aria-expanded="false"><span class="ai" data-icon="droplet"></span><span class="at"><h2>Colors &amp; Gradient</h2><small id="accSum">Choose your favorite colors</small></span><span class="chev" data-icon="chevron-down"></span></button>
+        <div class="acc-body"><div class="acc-in"><div class="custom">
+          <div class="fld"><div class="lbl"><span id="gmL">Fill</span></div><div class="seg" role="radiogroup" aria-labelledby="gmL"><button type="button" role="radio" data-d="gm" data-v="solid">Single</button><button type="button" role="radio" data-d="gm" data-v="linear">Linear</button><button type="button" role="radio" data-d="gm" data-v="radial">Radial</button></div></div>
+          <div class="colors">
+            <label class="color" id="fgRow"><span>Foreground</span><div class="cin"><input type="color" id="fg" value="#000000" aria-label="Foreground color"><input type="text" id="fgHex" maxlength="7" spellcheck="false" aria-label="Foreground hex"></div></label>
+            <div class="colors" id="gradRow" style="grid-column:1/-1"><label class="color"><span>Gradient start</span><div class="cin"><input type="color" data-d="c1" aria-label="Gradient start"></div></label><label class="color"><span>Gradient end</span><div class="cin"><input type="color" data-d="c2" aria-label="Gradient end"></div></label></div>
+            <label class="color"><span>Background</span><div class="cin"><input type="color" id="bg" value="#ffffff" aria-label="Background color"><input type="text" id="bgHex" maxlength="7" spellcheck="false" aria-label="Background hex"></div></label>
+          </div>
+          <div class="fld" id="rotRow"><div class="lbl"><span id="rotL">Gradient rotation</span><output data-o="rot" data-u="°"></output></div><input type="range" min="0" max="360" step="5" data-d="rot" aria-labelledby="rotL"></div>
+          <label class="sw"><input type="checkbox" id="transp" role="switch"><i></i>Transparent background</label>
+          <label class="sw"><input type="checkbox" data-d="eyeOn" role="switch"><i></i>Custom eye colors</label>
+          <div class="colors" id="efcRow"><label class="color"><span>Eye frame color</span><div class="cin"><input type="color" data-d="efc" aria-label="Eye frame color"></div></label><label class="color"><span>Eye ball color</span><div class="cin"><input type="color" data-d="ebc" aria-label="Eye ball color"></div></label><p class="hint" style="grid-column:1/-1">The QR library colors all three eyes the same, so frame and ball colors are shared.</p></div>
+          <p class="note warn" id="warn" hidden></p>
+        </div></div></div>
+      </section>
+
+      <section class="card acc reveal" id="accLogo">
+        <button class="acc-btn" aria-expanded="false"><span class="ai" data-icon="image"></span><span class="at"><h2>Logo &amp; Brand</h2><small>Upload your logo or choose an icon</small></span><span class="chev" data-icon="chevron-down"></span></button>
+        <div class="acc-body"><div class="acc-in"><div class="custom">
+          <div class="drop"><label class="btn ghost" for="logoFile"><span data-icon="upload"></span>Upload logo</label><input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml" hidden><span class="hint">PNG, JPG or SVG · up to 2 MB</span></div>
+          <div id="logoPrev" class="lprev" hidden><img id="logoImg" alt="Uploaded logo preview"><button type="button" class="btn ghost sm" id="logoDel"><span data-icon="x"></span>Remove logo</button></div>
+          <div><p class="sh">Icon gallery</p><div class="gal" id="logoGal"></div></div>
+          <div id="logoCtl" class="custom" style="padding:0;border:0;margin:0">
+            <div class="fld"><div class="lbl"><span id="lsL">Logo size</span><output data-o="logoSize" data-u="%"></output></div><input type="range" min="10" max="40" step="1" data-d="logoSize" aria-labelledby="lsL"></div>
+            <div class="fld"><div class="lbl"><span id="lpL">Logo padding</span><output data-o="logoMargin"></output></div><input type="range" min="0" max="20" step="1" data-d="logoMargin" aria-labelledby="lpL"></div>
+            <label class="sw"><input type="checkbox" data-d="logoClear" role="switch"><i></i>Clear QR dots behind logo</label>
+          </div>
+        </div></div></div>
+      </section>
+
+      <section class="card acc reveal" id="accFrame">
+        <button class="acc-btn" aria-expanded="false"><span class="ai" data-icon="frame"></span><span class="at"><h2>Frame &amp; Border</h2><small>Add a frame with a call-to-action</small></span><span class="chev" data-icon="chevron-down"></span></button>
+        <div class="acc-body"><div class="acc-in"><div class="custom">
+          <div class="seg wrapseg" id="frChips" role="radiogroup" aria-label="Frame style"></div>
+          <div id="frCtl" class="custom" style="padding:0;border:0;margin:0">
+            <div class="fld"><label class="lbl" for="frText"><span>Frame text</span></label><input type="text" id="frText" data-d="frText" maxlength="32"></div>
+            <div class="two"><div class="fld"><div class="lbl"><span id="ffL">Font size</span><output data-o="frFs" data-u="px"></output></div><input type="range" min="12" max="36" data-d="frFs" aria-labelledby="ffL"></div><div class="fld"><label class="lbl" for="frW"><span>Font weight</span></label><select id="frW" data-d="frW"><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option><option value="800">Extra bold</option></select></div></div>
+            <div class="colors"><label class="color"><span>Text color</span><div class="cin"><input type="color" data-d="frTc"></div></label><label class="color"><span>Background</span><div class="cin"><input type="color" data-d="frBg"></div></label><label class="color"><span>Border color</span><div class="cin"><input type="color" data-d="frBc"></div></label></div>
+            <div class="two"><div class="fld"><div class="lbl"><span id="frL">Border radius</span><output data-o="frR" data-u="px"></output></div><input type="range" min="0" max="40" data-d="frR" aria-labelledby="frL"></div><div class="fld"><div class="lbl"><span id="fpL">Padding</span><output data-o="frPad" data-u="px"></output></div><input type="range" min="8" max="40" data-d="frPad" aria-labelledby="fpL"></div></div>
+          </div>
+        </div></div></div>
+      </section>
+
+      <section class="card reveal qa">
+        <div class="qa-row">
+          <button class="btn ghost" id="surprise" data-tip="Random readable colors, shapes and eyes"><span data-icon="sparkles"></span>Surprise Me</button>
+          <button class="btn ghost" id="resetAll" data-tip="Restore the default design"><span data-icon="rotate-ccw"></span>Reset</button>
+          <button class="btn ghost" id="savePreset" data-tip="Save this design in your browser"><span data-icon="bookmark"></span>Save Preset</button>
+          <button class="btn ghost" id="bulkBtn" data-tip="Make many QR codes at once as a ZIP"><span data-icon="layers"></span>Bulk Generator</button>
+          <button class="btn ghost" id="scanBtn" data-tip="Read a QR code from an image or camera"><span data-icon="scan"></span>Scan QR</button>
+        </div>
+        <div class="presets" id="presets" aria-label="Saved presets"></div>
+      </section>
+
+      <section class="card reveal" id="histCard">
+        <div class="sec-h"><h2><span data-icon="history"></span>Recent QR codes</h2><button class="link" id="histClear" hidden>Clear all</button></div>
+        <div class="hist" id="hist"></div>
+      </section>
+    </div>
+
+    <aside class="col side" id="preview">
+      <section class="card prev">
+        <div class="prev-h"><h2>Live preview</h2><span class="status" id="status">Loading</span></div>
+        <div class="stage" id="stage">
+          <i class="rc a"></i><i class="rc b"></i><i class="rc c"></i><i class="rc d"></i>
+          <div class="qrbox" id="qrBox"></div>
+          <div class="empty" id="empty"><span data-icon="qr-code"></span><p id="emptyMsg">Loading QR engine…</p><button class="btn ghost sm" id="retry" hidden>Try again</button></div>
+        </div>
+        <p class="clabel" id="clabel">–</p>
+        <p class="dims" id="dims">–</p>
+        <p class="dname"><span data-icon="palette"></span>Design: <b id="dname">Classic Black</b></p>
+      </section>
+
+      <section class="card exp">
+        <h2>Download</h2>
+        <div class="fld"><div class="lbl"><span id="fmtL">Format</span></div><div class="seg four" id="fmtSeg" role="radiogroup" aria-labelledby="fmtL"></div></div>
+        <div class="fld" id="qualWrap"><div class="lbl"><span id="qualL">Quality</span></div><div class="seg" id="qualSeg" role="radiogroup" aria-labelledby="qualL"></div></div>
+        <label class="sw" id="tWrap"><input type="checkbox" id="transp2" role="switch"><i></i>Transparent background</label>
+        <div class="print" id="print" hidden>
+          <div class="fld"><label class="lbl" for="page"><span>Page</span></label><select id="page"><option value="fit">Fit to QR code</option><option value="a4">A4 (210 × 297 mm)</option><option value="letter">US Letter (216 × 279 mm)</option></select></div>
+          <div class="two"><div class="fld"><label class="lbl" for="mm"><span>Width (mm)</span></label><input type="number" id="mm" value="50" min="10" max="200"></div><div class="fld"><label class="lbl" for="mar"><span>Margin (mm)</span></label><input type="number" id="mar" value="10" min="0" max="50"></div></div>
+        </div>
+        <div class="fld"><label class="lbl" for="fname"><span>File name</span><em>Optional</em></label><input type="text" id="fname" maxlength="60" placeholder="qr-studio" autocomplete="off"></div>
+        <p class="note" id="summary"></p>
+        <button class="btn primary lg" id="dl"><span data-icon="download"></span><b>Download QR Code</b></button>
+        <div class="two"><button class="btn ghost" id="printBtn"><span data-icon="printer"></span>Print QR</button><button class="btn ghost" id="copy"><span class="ic1" data-icon="copy"></span><span class="ic2" data-icon="check"></span>Copy content</button></div>
+        <button class="btn ghost" id="reset"><span data-icon="rotate-ccw"></span>Clear content</button>
+      </section>
+    </aside>
+  </div>
+
+  <section class="trust reveal" aria-label="Highlights">
+    <div class="tr-i"><span class="ti" data-icon="shield"></span><div><b>Privacy first</b><small>Everything happens in your browser</small></div></div>
+    <div class="tr-i"><span class="ti" data-icon="zap"></span><div><b>No sign-up</b><small>Start instantly, no account needed</small></div></div>
+    <div class="tr-i"><span class="ti" data-icon="heart"></span><div><b>100% free</b><small>No limits on your own codes</small></div></div>
+    <div class="tr-i"><span class="ti" data-icon="scan"></span><div><b>QR scanner</b><small>Scan a code from an image or camera</small></div><button class="btn primary sm" id="tryScan">Try scanner</button></div>
+  </section>
+
+  <section class="sect" id="features">
+    <div class="sect-h reveal"><h2>Everything you need to design a QR code</h2><p>Simple to start, flexible when you want it your way.</p></div>
+    <div class="fgrid">
+      <article class="card fcard reveal"><span class="ai" data-icon="grid"></span><h3>9 QR types</h3><p>Links, text, Wi-Fi, email, phone, SMS, contacts, locations and WhatsApp, each with validation.</p></article>
+      <article class="card fcard reveal"><span class="ai" data-icon="palette"></span><h3>Shapes, colors and gradients</h3><p>Six body styles, custom eyes, 13 templates and linear or radial gradients.</p></article>
+      <article class="card fcard reveal"><span class="ai" data-icon="image"></span><h3>Logo and frames</h3><p>Add your logo, then wrap the code in a call-to-action frame that is included in every export.</p></article>
+      <article class="card fcard reveal"><span class="ai" data-icon="printer"></span><h3>Print-ready exports</h3><p>PNG, SVG, JPEG and PDF at 300 dpi, plus a one-click print layout.</p></article>
+      <article class="card fcard reveal"><span class="ai" data-icon="layers"></span><h3>Bulk generator</h3><p>Paste up to 100 links or texts and download them all as one ZIP.</p></article>
+      <article class="card fcard reveal"><span class="ai" data-icon="shield"></span><h3>Private by design</h3><p>Codes are generated locally. History and presets stay in your browser only.</p></article>
+    </div>
+  </section>
+
+  <section class="sect" id="how">
+    <div class="sect-h reveal"><h2>How it works</h2><p>Three steps from idea to a code you can print.</p></div>
+    <div class="steps">
+      <div class="step reveal"><span class="sn">1</span><h3>Choose a type</h3><p>Pick what the code should do and fill in the details.</p></div>
+      <div class="step reveal"><span class="sn">2</span><h3>Make it yours</h3><p>Start from a template, then tune shapes, colors, logo and frame.</p></div>
+      <div class="step reveal"><span class="sn">3</span><h3>Download</h3><p>Export as PNG, SVG, JPEG or PDF, or print it straight away.</p></div>
+    </div>
+  </section>
+
+  <section class="sect faq" id="faq">
+    <div class="sect-h reveal"><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      <div class="card acc reveal"><button class="acc-btn" aria-expanded="false"><span class="at"><h3>Is QR Studio really free?</h3></span><span class="chev" data-icon="chevron-down"></span></button><div class="acc-body"><div class="acc-in"><p class="faq-a">Yes. There is no sign-up, watermark or limit on the codes you make.</p></div></div></div>
+      <div class="card acc reveal"><button class="acc-btn" aria-expanded="false"><span class="at"><h3>Is my data uploaded anywhere?</h3></span><span class="chev" data-icon="chevron-down"></span></button><div class="acc-body"><div class="acc-in"><p class="faq-a">No. Codes are generated in your browser. History and presets are saved only in this browser’s local storage, and you can clear them any time.</p></div></div></div>
+      <div class="card acc reveal"><button class="acc-btn" aria-expanded="false"><span class="at"><h3>Will my QR code expire?</h3></span><span class="chev" data-icon="chevron-down"></span></button><div class="acc-body"><div class="acc-in"><p class="faq-a">No. These are static codes: the content is stored inside the image itself. If you point a code at a link, the code works for as long as that link does.</p></div></div></div>
+      <div class="card acc reveal"><button class="acc-btn" aria-expanded="false"><span class="at"><h3>How do I make sure it scans?</h3></span><span class="chev" data-icon="chevron-down"></span></button><div class="acc-body"><div class="acc-in"><p class="faq-a">Keep strong contrast between code and background, with dark colors on a light background. Leave the quiet zone at about 8–12%, use High error correction with a logo, and test the final code with your phone before printing.</p></div></div></div>
+      <div class="card acc reveal"><button class="acc-btn" aria-expanded="false"><span class="at"><h3>Which formats can I download?</h3></span><span class="chev" data-icon="chevron-down"></span></button><div class="acc-body"><div class="acc-in"><p class="faq-a">PNG (standard, high-resolution or transparent), SVG, JPEG and a print-ready PDF. Bulk codes download together as a ZIP of PNG files.</p></div></div></div>
+      <div class="card acc reveal"><button class="acc-btn" aria-expanded="false"><span class="at"><h3>Does the scanner work on every browser?</h3></span><span class="chev" data-icon="chevron-down"></span></button><div class="acc-body"><div class="acc-in"><p class="faq-a">Image scanning works everywhere. Camera scanning needs a secure page (HTTPS or localhost) and your permission.</p></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr wrap reveal"><span>Made with care by QR Studio</span><span>© <span id="yr">2026</span> QR Studio</span></footer>
+<dialog id="bulkDlg" aria-labelledby="bulkT">
+  <div class="dlg-h"><h2 id="bulkT">Bulk generator</h2><button class="ib" data-close aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="dlg-b">
+    <p class="hint">Each line becomes one QR code, drawn with the design you have chosen. All codes download together as a ZIP of PNG files.</p>
+    <div class="fld"><label class="lbl" for="bulkMode"><span>Each line is a</span></label><select id="bulkMode"><option value="url">Website URL</option><option value="text">Plain text</option></select></div>
+    <div class="fld"><label class="lbl" for="bulkText"><span>Items</span><em>One per line · up to 100</em></label><textarea id="bulkText" rows="7" placeholder="https://example.com/one&#10;https://example.com/two" spellcheck="false"></textarea></div>
+    <p class="note" id="bulkInfo"></p>
+    <div id="bulkProg" hidden><progress id="bulkBar" value="0" max="1"></progress><span id="bulkPct" class="note"></span></div>
+    <div class="dlg-f"><button class="btn ghost" id="bulkCancel" data-close>Cancel</button><button class="btn primary" id="bulkGo"><span data-icon="download"></span><b>Generate ZIP</b></button></div>
+  </div>
+</dialog>
+<dialog id="scanDlg" aria-labelledby="scanT">
+  <div class="dlg-h"><h2 id="scanT">Scan a QR code</h2><button class="ib" data-close aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="dlg-b">
+    <div class="drop"><label class="btn ghost" for="scanFile"><span data-icon="upload"></span>Upload image</label><input type="file" id="scanFile" accept="image/*" hidden><button class="btn ghost" id="camGo" type="button">Start camera</button></div>
+    <div id="scanVideoWrap" hidden><video id="scanVideo" playsinline muted></video></div>
+    <p class="note" id="scanMsg" role="status"></p>
+    <div class="sres" id="scanRes" hidden><p class="sh">Result</p><p id="scanText" class="stext"></p>
+      <div class="qa-row"><button class="btn ghost sm" id="scanCopy"><span data-icon="copy"></span>Copy</button><a class="btn ghost sm" id="scanOpen" target="_blank" rel="noopener noreferrer" hidden>Open link <span data-icon="arrow-up-right"></span></a><button class="btn primary sm" id="scanUse">Use in generator</button></div>
+    </div>
+  </div>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
